@@ -1,0 +1,49 @@
+:root{--ink:#17153b;--brand:#4636e3;--sun:#ffc43d;--bg:#f4f4fb;--muted:#66647f}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+h1,h2,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+.top{position:sticky;top:0;z-index:5;background:#fffd;backdrop-filter:blur(10px);border-bottom:1px solid #e6e4f5}
+.top .container{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;align-items:center;padding-block:.8rem}
+.brand{font-size:1.4rem;color:var(--ink);text-decoration:none}
+.links{display:flex;flex-wrap:wrap;gap:.25rem;align-items:center}
+.links a{color:var(--muted);text-decoration:none;padding:.45rem .9rem;border-radius:99px;font-weight:500}
+.links a:hover,.links a.on{background:#eceaff;color:var(--brand)}
+main.container{max-width:860px;padding-block:2rem 4rem}
+h1.page{font-size:2.2rem;margin-bottom:1.25rem}
+.item{background:#fff;border:1px solid #e6e4f5;border-radius:18px;padding:1.25rem;margin-bottom:1rem;box-shadow:0 8px 24px -18px #17153b66}
+.form-control,.form-select{border-radius:12px;padding:.65rem .9rem;border-color:#dcdaf0;background-color:#fbfbff}
+.form-control:focus,.form-select:focus{border-color:var(--brand);box-shadow:0 0 0 4px #4636e322}
+.btn{border-radius:99px;font-weight:700;padding:.55rem 1.2rem}
+.btn-sm{padding:.35rem .9rem}
+.btn-primary{--bs-btn-bg:var(--brand);--bs-btn-border-color:var(--brand);--bs-btn-hover-bg:#3426bd;--bs-btn-hover-border-color:#3426bd;--bs-btn-active-bg:#3426bd}
+.hero{background:var(--ink);color:#fff;border-radius:28px;padding:2.5rem 1.75rem;margin-bottom:1.5rem}
+.hero h2{font-size:clamp(2rem,6vw,3.2rem);max-width:14ch}
+.swap{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.5rem}
+.swap span{background:var(--sun);color:var(--ink);padding:.6rem 1.1rem;border-radius:14px;font-weight:700}
+.swap span:last-child{background:#fff}
+.swap b{font-size:1.6rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;align-items:start}
+.who{display:flex;gap:.9rem;align-items:center}
+.avatar{width:52px;height:52px;border-radius:16px;background:var(--sun);display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex:none}
+.chip{display:inline-block;background:#eceaff;color:var(--brand);border-radius:99px;padding:.25rem .8rem;margin:.75rem .3rem .75rem 0;font-weight:500}
+summary{color:var(--muted);cursor:pointer;margin-top:.75rem;font-size:.9rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}.stats strong{display:block;font-size:2.2rem;color:var(--brand)}
+body{background:radial-gradient(circle at 10% 0,#e5e1ff,transparent 35%),radial-gradient(circle at 95% 20%,#ffeec2,transparent 30%),var(--bg) fixed}
+main.container{max-width:1000px}
+.hero{background:linear-gradient(120deg,#17153b,#4636e3,#7b2ff7,#17153b);background-size:300% 300%;animation:flow 12s ease infinite}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;align-items:center}
+.art svg,.art img{width:100%;max-height:320px;object-fit:cover;border-radius:22px}
+.float{animation:float 4s ease-in-out infinite}.late{animation-delay:-2s}.mid{animation-delay:-1s}
+.orbit{transform-origin:160px 120px;animation:spin 30s linear infinite}
+.swap b{animation:float 2s ease-in-out infinite}
+.item{transition:transform .25s,box-shadow .25s}.item:hover{transform:translateY(-4px);box-shadow:0 18px 32px -18px #4636e377}
+.btn{transition:transform .2s}.btn:hover{transform:scale(1.05)}
+.rise{animation:rise .6s ease both}
+@keyframes flow{50%{background-position:100% 50%}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;translate:0 24px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.suggest{position:absolute;top:100%;left:0;right:0;z-index:4;background:#fff;border-radius:12px;box-shadow:0 12px 30px -10px #17153b55;overflow:hidden}
+.suggest button{display:block;width:100%;border:0;background:none;text-align:left;padding:.5rem .9rem}.suggest button:hover{background:#eceaff}
+.field{position:relative;flex:1 1 200px}
+.item:has(.field){position:relative;z-index:3}

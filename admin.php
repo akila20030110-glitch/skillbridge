@@ -1,0 +1,11 @@
+<?php require 'config.php'; need(); if(!$me['is_admin']) exit('Admins only.');
+if(isset($_POST['toggle'])) q('UPDATE users SET blocked=1-blocked WHERE id=? AND is_admin=0',[$_POST['toggle']]);
+if(isset($_POST['drop'])) q('DELETE FROM skills WHERE skill=?',[$_POST['drop']]);
+if($_POST) go('admin.php');
+top('Admin dashboard'); echo "<form method='post'>".t()."<h2 class='h5'>Users</h2>";
+foreach(q('SELECT * FROM users') as $u) echo "<div class='item'>".e($u['name'])." (".e($u['email']).") <button class='btn btn-sm btn-outline-danger' name='toggle' value='{$u['id']}'>".($u['blocked']?'Unblock':'Block')."</button></div>";
+echo "<h2 class='h5'>Skills</h2>";
+foreach(q('SELECT DISTINCT skill FROM skills') as $s) echo "<div class='item'>".e($s['skill'])." <button class='btn btn-sm btn-outline-danger' name='drop' value='".e($s['skill'])."'>Delete</button></div>";
+echo "<h2 class='h5'>Reports</h2>";
+foreach(q('SELECT r.reason,u.name FROM reports r JOIN users u ON u.id=r.user_id') as $r) echo "<div class='item'>".e($r['name']).": ".e($r['reason'])."</div>";
+echo "</form>";
